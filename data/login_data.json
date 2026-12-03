@@ -1,0 +1,29 @@
+{
+  "valid": [
+    {
+      "username": "standard_user",
+      "password": "secret_sauce"
+    },
+    {
+      "username": "problem_user",
+      "password": "secret_sauce"
+    }
+  ],
+  "invalid": [
+    {
+      "username": "standard_user",
+      "password": "incorrecta",
+      "error": "Username and password do not match"
+    },
+    {
+      "username": "locked_out_user",
+      "password": "secret_sauce",
+      "error": "locked out"
+    },
+    {
+      "username": "",
+      "password": "secret_sauce",
+      "error": "Username is required"
+    }
+  ]
+}
