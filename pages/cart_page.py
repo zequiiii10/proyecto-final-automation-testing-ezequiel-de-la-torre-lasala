@@ -1,5 +1,5 @@
+
 from selenium.webdriver.common.by import By
-from selenium.webdriver.support import expected_conditions as EC
 from pages.base_page import BasePage
 
 
@@ -13,10 +13,15 @@ class CartPage(BasePage):
         return [item.text for item in self.elements(self.NAMES)]
 
     def remove_product(self, slug):
+        self.wait_url("cart.html")
         self.click((By.ID, f"remove-{slug}"))
 
     def is_empty(self):
-        return self.wait.until(EC.invisibility_of_element_located(self.ITEMS))
+        return self.wait.until(
+            lambda driver: len(driver.find_elements(*self.ITEMS)) == 0
+        )
 
     def checkout(self):
+        self.wait_url("cart.html")
         self.click(self.CHECKOUT)
+        self.wait_url("checkout-step-one.html")
