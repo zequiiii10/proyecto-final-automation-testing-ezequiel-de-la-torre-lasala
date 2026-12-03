@@ -1,0 +1,9 @@
+{
+  "post_id": 1,
+  "missing_id": 999999,
+  "new_post": {
+    "title": "Automatizacion QA",
+    "body": "Prueba de API",
+    "userId": 1
+  }
+}
